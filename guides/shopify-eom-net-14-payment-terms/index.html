@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopify EOM and Net 14 payment terms: not native, use Fixed date</title>
+  <meta name="description" content="Shopify B2B payment terms list net 7, 15, 30, 45, 60 and 90, due on fulfillment, and fixed date. There is no EOM or Net 14. Use Fixed date on the draft order. Not legal advice.">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Shopify EOM and Net 14 payment terms: not native, use Fixed date">
+  <meta property="og:description" content="Shopify B2B payment terms list net 7, 15, 30, 45, 60 and 90, due on fulfillment, and fixed date. There is no EOM or Net 14. Use Fixed date on the draft order. Not legal advice.">
+  <meta property="og:url" content="https://apify.momiji-space.com/guides/shopify-eom-net-14-payment-terms/">
+  <meta property="og:image" content="https://cdn.shopify.com/app-store/listing_images/0d5bee841b158614f7a791277c9b589e/icon/CMiBo7bN5JQDEAE=.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shopify EOM and Net 14 payment terms: not native, use Fixed date">
+  <meta name="twitter:description" content="Shopify B2B payment terms list net 7, 15, 30, 45, 60 and 90, due on fulfillment, and fixed date. There is no EOM or Net 14. Use Fixed date on the draft order. Not legal advice.">
+  <meta name="twitter:image" content="https://cdn.shopify.com/app-store/listing_images/0d5bee841b158614f7a791277c9b589e/icon/CMiBo7bN5JQDEAE=.png">
+  <link rel="canonical" href="https://apify.momiji-space.com/guides/shopify-eom-net-14-payment-terms/">
+  <link rel="stylesheet" href="/assets/css/challenge-guide.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://apify.momiji-space.com/"},
+    {"@type":"ListItem","position":2,"name":"Guides","item":"https://apify.momiji-space.com/guides/"},
+    {"@type":"ListItem","position":3,"name":"EOM and Net 14 payment terms","item":"https://apify.momiji-space.com/guides/shopify-eom-net-14-payment-terms/"}
+  ]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"B2B PO Guard — Require PO","description":"Require and validate PO numbers on Shopify B2B checkout, with deposit guardrails, while native payment terms stay in Shopify.","url":"https://apps.shopify.com/b2b-terms-guard?utm_source=momiji-guides&utm_medium=guide&utm_campaign=shopify-eom-net-14-payment-terms","applicationCategory":"BusinessApplication","operatingSystem":"Shopify","image":"https://cdn.shopify.com/app-store/listing_images/0d5bee841b158614f7a791277c9b589e/icon/CMiBo7bN5JQDEAE=.png"}
+  </script>
+</head>
+<body>
+  <header class="site"><div class="wrap bar"><a class="logo" href="/">momiji-space</a>
+    <nav><a href="/review/">Shopify apps</a><a href="https://apps.shopify.com/b2b-terms-guard?utm_source=momiji-guides&amp;utm_medium=guide&amp;utm_campaign=shopify-eom-net-14-payment-terms">Install</a></nav>
+  </div></header>
+  <main class="wrap">
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / EOM and Net 14 payment terms</nav>
+    <p class="eyebrow">Shopify B2B payment terms</p>
+    <h1>Shopify has no EOM or Net 14 payment term. Use Fixed date on the draft order.</h1>
+    <p class="answer-first"><strong>Direct answer.</strong> The Shopify Help Center lists these B2B payment terms: no payment terms, net 7, 15, 30, 45, 60 and 90, due on fulfillment, and fixed date. End of month (EOM, "net 30 EOM", "due end of next month") and Net 14 are not on the list. For one order, open the draft order, pick <strong>Fixed date</strong> and enter the day you agreed. Fixed date works on draft orders only, not as a company location default. If you need the rule applied to every checkout, Shopify points to the Payment Customization Function API or an App Store app.</p>
+
+    <h2>What Shopify offers, and where</h2>
+    <p>From the Help Center page <a href="https://help.shopify.com/en/manual/b2b/checkout-and-orders/payment-terms">Setting up payment terms in B2B</a>:</p>
+    <table>
+      <thead><tr><th scope="col">Payment term</th><th scope="col">When payment is due</th><th scope="col">Can be set on</th></tr></thead>
+      <tbody>
+        <tr><td>No payment terms</td><td>Immediately (the default)</td><td>Company location, draft order</td></tr>
+        <tr><td>Net 7, 15, 30, 45, 60, 90</td><td>That many days after the order is placed</td><td>Company location, draft order</td></tr>
+        <tr><td>Due on fulfillment</td><td>After all items are fulfilled</td><td>Company location, draft order</td></tr>
+        <tr><td>Fixed date</td><td>A calendar date you choose</td><td>Draft order only</td></tr>
+        <tr><td>EOM or Net 14</td><td>Not offered</td><td>Nowhere. Type the date into Fixed date.</td></tr>
+      </tbody>
+    </table>
+    <p>Net terms count from the day the order is placed, not from the end of the month. A "Net 30 EOM" invoice placed on 3 March is due 30 April. Shopify's Net 30 makes the same order due 2 April.</p>
+    <p>Merchants have asked for this. A Shopify Community request to <a href="https://community.shopify.com/t/708222">add end-of-month payment terms to orders and draft orders</a> (November 2026) had workarounds in the replies but no native option.</p>
+
+    <h2>First wholesale order arrived as a draft: Net 14 or EOM in five steps</h2>
+    <ol>
+      <li>In Shopify admin, open <strong>Orders → Drafts</strong> and open the B2B draft.</li>
+      <li>In the payment section, choose <strong>Payment due later</strong> and set the term to <strong>Fixed date</strong>.</li>
+      <li>Enter the agreed due date. For Net 14, count 14 days from today. For EOM, enter the last day of the month you agreed.</li>
+      <li>Create the order. Do not click <strong>Mark as paid</strong>. Shopify uses that only when you already have the money. It also sends the customer an order confirmation.</li>
+      <li>Optional: under <strong>Settings → Notifications → Payment reminder</strong>, add a reminder on the due date. Shopify allows up to five reminders per order with payment terms.</li>
+    </ol>
+    <p>Steps follow the Help Center pages <a href="https://help.shopify.com/en/manual/b2b/checkout-and-orders/payment-terms">B2B payment terms</a> and <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/payments/deferred-payments">deferred payments</a>. Menu labels can move between admin releases.</p>
+
+    <h2>When Fixed date is not enough</h2>
+    <ul>
+      <li><strong>Every checkout, not one draft.</strong> A company location cannot default to Fixed date. Shopify lists two routes: a custom app on the <a href="https://shopify.dev/docs/api/functions/latest/payment-customization">Payment Customization Function API</a>, or an App Store app.</li>
+      <li><strong>Closest native term.</strong> If the buyer will accept it, Net 15 in place of Net 14, or Net 30 or Net 45 in place of EOM, keeps the term automatic. Agree it in writing first.</li>
+      <li><strong>Deposits.</strong> Deposit requirements on payment terms are on Shopify Plus only.</li>
+    </ul>
+
+    <h2>Make EOM automatic at checkout: an app or a Payment Customization Function</h2>
+    <p>Fixed date covers one draft order at a time. To give every checkout from a company location an EOM due date, an app has to set the payment terms during checkout. There are two ways to do that. Solymar's support page says that setting payment terms at checkout through an app is a Shopify Plus feature, so plan for Plus with B2B either way.</p>
+    <ul>
+      <li><strong>Install an app built for it.</strong> For example, <a href="https://solymardigital.com/apps/payment-terms-extended/support/">Solymar Payment Terms Extended</a> sets terms per company location: Net days (Net 14 included), Net days EOM, End of month, End of next month, and a set day of next month. It also has an optional cutoff day. In its own example, a Net 30 EOM order placed on 10 March is due 30 April. Its support page lists one plan at $39 per month with a 14-day free trial. Read on 24 November 2026; check the listing before you install.</li>
+      <li><strong>Build your own.</strong> The <a href="https://shopify.dev/docs/apps/build/checkout/payments/payment-terms">Payment Customization Function tutorial on shopify.dev</a> uses the <code>paymentTermsSet</code> operation. It can set net, fixed, or event terms, with an optional deposit. Net terms only take a number of days, so EOM means working out the month-end date and returning it as a fixed term (<code>fixed.dueAt</code>).</li>
+    </ul>
+    <p>Either route only changes when payment is due. Neither one checks whether the buyer entered a valid PO number, which is the next problem below.</p>
+
+    <h2>Match each invoice to the buyer's PO</h2>
+    <p>Buyers on Net or EOM terms pay against their purchase order. If checkout lets an order through without a PO number, or with a wrong one, accounts payable holds the invoice and the payment slips. <strong>B2B PO Guard — Require PO</strong> (<a href="https://apps.shopify.com/b2b-terms-guard?utm_source=momiji-guides&amp;utm_medium=guide&amp;utm_campaign=shopify-eom-net-14-payment-terms">Shopify App Store</a>) requires a PO number at B2B checkout. It checks the format, prefix, regex, length and duplicates. Your native payment terms stay where they are, and D2C checkouts are untouched. The app does not create EOM terms.</p>
+    <p><a class="cta" href="https://apps.shopify.com/b2b-terms-guard?utm_source=momiji-guides&amp;utm_medium=guide&amp;utm_campaign=shopify-eom-net-14-payment-terms">Install B2B PO Guard — Require PO</a></p>
+    <p><strong>Free check first:</strong> the <a href="/tools/po-number-format-tester/">PO number format tester</a> runs in your browser and sends nothing.</p>
+
+    <h2>Related pages</h2>
+    <ul>
+      <li><a href="/guides/shopify-net-30-payment-terms/">Shopify B2B payment terms: Net 30, due on fulfillment, and fixed date</a></li>
+      <li><a href="/guides/net-30-vs-net-60/">Net 30 vs net 60: Shopify B2B payment terms</a></li>
+      <li><a href="/guides/b2b-alongside-native-net-terms/">PO and deposit rules alongside native Net Terms</a></li>
+      <li><a href="/guides/how-to-require-po-number-shopify-b2b/">How to require a PO number on Shopify B2B</a></li>
+      <li><a href="/guides/purchase-order-number-vs-invoice-number/">Purchase-order number vs invoice number</a></li>
+    </ul>
+    <p class="note">Not legal or accounting advice. Payment-term options come from the Shopify Help Center as read on 21 November 2026. App and Function details come from the linked pages as read on 24 November 2026. Confirm in your admin before you promise terms to a buyer.</p>
+  </main>
+  <footer class="site"><div class="wrap"><ul><li><a href="/review/">Shopify apps hub</a></li><li><a href="/tools/">Tools</a></li><li><a href="/">Home</a></li></ul></div></footer>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "10aeccbd602743299692f41113bc3b55"}'></script>
+</body>
+</html>
