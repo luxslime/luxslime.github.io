@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopify age popup is not purchaser ID verification for DTC alcohol</title>
+  <meta name="description" content="A storefront age popup or a delivery adult-signature check is not the same as verifying the purchaser's ID at the time of the order. Michigan law states that requirement in statute. Not legal advice.">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Shopify age popup is not purchaser ID verification for DTC alcohol">
+  <meta property="og:description" content="A storefront age popup or a delivery adult-signature check is not the same as verifying the purchaser's ID at the time of the order. Michigan law states that requirement in statute. Not legal advice.">
+  <meta property="og:url" content="https://apify.momiji-space.com/guides/shopify-dtc-alcohol-id-verification-at-purchase/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shopify age popup is not purchaser ID verification for DTC alcohol">
+  <meta name="twitter:description" content="A storefront age popup or a delivery adult-signature check is not the same as verifying the purchaser's ID at the time of the order. Michigan law states that requirement in statute. Not legal advice.">
+  <link rel="canonical" href="https://apify.momiji-space.com/guides/shopify-dtc-alcohol-id-verification-at-purchase/">
+  <link rel="stylesheet" href="/assets/css/challenge-guide.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://apify.momiji-space.com/"},
+    {"@type":"ListItem","position":2,"name":"Guides","item":"https://apify.momiji-space.com/guides/"},
+    {"@type":"ListItem","position":3,"name":"DTC alcohol ID at purchase","item":"https://apify.momiji-space.com/guides/shopify-dtc-alcohol-id-verification-at-purchase/"}
+  ]}
+  </script>
+</head>
+<body>
+  <header class="site"><div class="wrap bar"><a class="logo" href="/">momiji-space</a>
+    <nav><a href="/review/">Shopify apps</a><a href="/guides/">Guides</a></nav>
+  </div></header>
+  <main class="wrap">
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / DTC alcohol ID at purchase</nav>
+    <p class="eyebrow">Shopify checkout · direct-to-consumer alcohol</p>
+    <h1>A storefront age popup is not purchaser ID verification at the time of the order</h1>
+    <p class="answer-first"><strong>Direct answer.</strong> An “I'm 21” storefront popup, a typed date of birth, and a carrier adult-signature check at delivery are three different steps; only a check of the person placing the order, at order time, matches what Michigan's direct-shipper statute describes. <a href="https://legislature.mi.gov/documents/mcl/pdf/MCL-436-1203.pdf">MCL 436.1203(4)(d)</a> requires a Michigan direct shipper to verify the age of the individual placing the order by obtaining a copy of a government-issued photo identification or by using an identification verification service, and to record name, address, date of birth, and telephone number. This page is not legal advice and does not tell you which method your license or market requires.</p>
+    <p class="updated">Last updated: 2026-11-30 (Asia/Tokyo). The Michigan statute PDF and the Shopify developer pages cited below were checked the same day, alongside two 2026 industry explainers that are labeled as secondary sources.</p>
+
+    <h2>Three checks that are easy to confuse</h2>
+    <table>
+      <thead><tr><th scope="col">Check</th><th scope="col">When it runs</th><th scope="col">What it actually is</th></tr></thead>
+      <tbody>
+        <tr><td>Storefront age popup</td><td>On the online store, before or beside the catalog</td><td>A self-declaration or a theme/app embed. It is not a Checkout UI extension and it is not a Cart and Checkout Validation Function. See <a href="/guides/shopify-age-verification-checkout/">storefront popup vs checkout age check</a>.</td></tr>
+        <tr><td>Purchaser ID or verification service at order time</td><td>When the individual places the order</td><td>A copy of a photo ID, or an identification verification service, plus a retained record. Michigan's statute describes this step for direct shippers in MCL 436.1203(4)(d).</td></tr>
+        <tr><td>Adult signature and ID at delivery</td><td>When the carrier hands over the package</td><td>A separate delivery condition. The same Michigan section also requires a shipping-container legend and photo identification plus a signature from the recipient at delivery. That delivery check does not replace the order-time verification in (4)(d).</td></tr>
+      </tbody>
+    </table>
+    <p>The Michigan Liquor Control Commission also publishes an <a href="https://www.michigan.gov/lara/bureau-list/lcc/faq/manufacturer-wholesaler-faq/identification-verification-services-direct-shippers">FAQ on identification verification services for direct shippers</a>. It says that, on request, a licensed direct shipper must make available any documents used to verify the age of the individual ordering or receiving the wine, and it restates the container legend and the recipient photo-ID-and-signature rule at delivery.</p>
+
+    <h2>Industry lists of other states (not a substitute for the statute)</h2>
+    <p>Two 2026 industry explainers list the same seven states as having an explicit license condition that the shipper actively verify the purchaser's ID at the time of purchase: Alaska, Arizona, Georgia, Indiana, Kansas, Michigan, and South Dakota. The pages are <a href="https://sovos.com/blog/ship/age-verification-what-dtc-alcohol-shippers-need-to-know/">Sovos, “Age Verification: What DtC Alcohol Shippers Need to Know,” dated 6 October 2026</a>, and <a href="https://www.anyroad.com/blog/alcohol-dtc-shipping-regulations-2026">AnyRoad, “Alcohol DTC Shipping Regulations: 2026 Operator's Guide,” updated 28 October 2026</a>. Those articles are not statutes. This page verified the Michigan requirement from the official MCL 436.1203 PDF. It did not independently read the other six states' session laws for this draft. Confirm the current license conditions for every state you ship to, including states that are not on that list: selling alcohol to a person under 21 is still unlawful even where a statute does not name a specific verification service.</p>
+
+    <h2>What Shopify checkout can and cannot do here</h2>
+    <p>Shopify's <a href="https://shopify.dev/docs/api/functions/2026-04/cart-and-checkout-validation">Cart and Checkout Validation Function API</a> can enforce a rule server-side before checkout proceeds, including on express wallets such as Shop Pay. The docs list “verify the age or ID of a customer when they proceed through checkout” as a use case. A Validation Function is still only as strong as the rule and the data you give it. It does not, by itself, become a government ID check or an approved identification verification service.</p>
+    <p>Checkout UI extensions on the information, shipping, and payment steps are documented as Shopify Plus only, and they are the wrong tool if you need a guaranteed server-side rule across express checkout. Shopify's 2 July 2026 <a href="https://shopify.dev/changelog/posts/deprecating-the-usebuyerjourneyintercept-api-on-checkout-ui-extensions">changelog on deprecating useBuyerJourneyIntercept</a> tells developers who used that hook to enforce business rules to migrate to a Cart and Checkout Validation Function. A thank-you or order-status extension runs after the purchase, so it cannot stop the order.</p>
+    <p>If a market requires a photo-ID copy or a named verification service at the time of the order, that work has to happen before payment is completed, including when the buyer uses Shop Pay or another express wallet. A theme popup that can be dismissed on the storefront does not satisfy that description.</p>
+
+    <h2>What this page is not</h2>
+    <ul>
+      <li>Not legal advice, and not a complete map of US direct-to-consumer alcohol shipping law.</li>
+      <li>Not a finding that the seven-state industry list is exhaustive, current in every state, or sufficient on its own.</li>
+      <li>Not a walkthrough or endorsement of a named age-verification or ID-verification app.</li>
+    </ul>
+
+    <h2>Related pages</h2>
+    <ul>
+      <li><a href="/guides/shopify-age-verification-checkout/">Shopify age verification: storefront popup vs checkout</a></li>
+      <li><a href="/guides/prop-65-alcohol-disclosure-shopify/">Prop 65 alcohol disclosure on Shopify</a></li>
+      <li><a href="https://legislature.mi.gov/documents/mcl/pdf/MCL-436-1203.pdf">Michigan Compiled Laws: MCL 436.1203 (PDF)</a></li>
+      <li><a href="https://www.michigan.gov/lara/bureau-list/lcc/faq/manufacturer-wholesaler-faq/identification-verification-services-direct-shippers">MLCC: Identification verification services for direct shippers</a></li>
+      <li><a href="https://shopify.dev/docs/api/functions/2026-04/cart-and-checkout-validation">Shopify: Cart and Checkout Validation Function API (2026-04)</a></li>
+      <li><a href="/guides/">All guides</a></li>
+    </ul>
+    <p class="note">Not legal advice. Statute language is from the MCL 436.1203 PDF on legislature.mi.gov, and the checkout-platform limits are from shopify.dev, as read on 30 November 2026 (Asia/Tokyo). The seven-state list is attributed to the Sovos and AnyRoad pages linked above. Confirm the live law and your license conditions before you ship.</p>
+  </main>
+  <footer class="site"><div class="wrap"><ul><li><a href="/review/">Shopify apps hub</a></li><li><a href="/tools/">Tools</a></li><li><a href="/">Home</a></li></ul></div></footer>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "10aeccbd602743299692f41113bc3b55"}'></script>
+</body>
+</html>

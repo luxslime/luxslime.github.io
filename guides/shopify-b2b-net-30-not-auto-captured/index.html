@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopify B2B Net 30 is not auto-captured when terms expire</title>
+  <meta name="description" content="Shopify Help says payments are not automatically captured when B2B payment terms expire, even if a credit card is saved. Reminder emails exist; capture is still manual. Not legal advice.">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Shopify B2B Net 30 is not auto-captured when terms expire">
+  <meta property="og:description" content="Shopify Help says payments are not automatically captured when B2B payment terms expire, even if a credit card is saved. Reminder emails exist; capture is still manual. Not legal advice.">
+  <meta property="og:url" content="https://apify.momiji-space.com/guides/shopify-b2b-net-30-not-auto-captured/">
+  <meta property="og:image" content="https://cdn.shopify.com/app-store/listing_images/0d5bee841b158614f7a791277c9b589e/icon/CMiBo7bN5JQDEAE=.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shopify B2B Net 30 is not auto-captured when terms expire">
+  <meta name="twitter:description" content="Shopify Help says payments are not automatically captured when B2B payment terms expire, even if a credit card is saved. Reminder emails exist; capture is still manual. Not legal advice.">
+  <meta name="twitter:image" content="https://cdn.shopify.com/app-store/listing_images/0d5bee841b158614f7a791277c9b589e/icon/CMiBo7bN5JQDEAE=.png">
+  <link rel="canonical" href="https://apify.momiji-space.com/guides/shopify-b2b-net-30-not-auto-captured/">
+  <link rel="stylesheet" href="/assets/css/challenge-guide.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://apify.momiji-space.com/"},
+    {"@type":"ListItem","position":2,"name":"Guides","item":"https://apify.momiji-space.com/guides/"},
+    {"@type":"ListItem","position":3,"name":"Net 30 is not auto-captured","item":"https://apify.momiji-space.com/guides/shopify-b2b-net-30-not-auto-captured/"}
+  ]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"B2B PO Guard — Require PO","description":"Require and validate PO numbers on Shopify B2B checkout, with deposit guardrails, while native payment terms stay in Shopify.","url":"https://apps.shopify.com/b2b-terms-guard?utm_source=momiji-guides&utm_medium=guide&utm_campaign=shopify-b2b-net-30-not-auto-captured","applicationCategory":"BusinessApplication","operatingSystem":"Shopify","image":"https://cdn.shopify.com/app-store/listing_images/0d5bee841b158614f7a791277c9b589e/icon/CMiBo7bN5JQDEAE=.png"}
+  </script>
+</head>
+<body>
+  <header class="site"><div class="wrap bar"><a class="logo" href="/">momiji-space</a>
+    <nav><a href="/review/">Shopify apps</a><a href="/guides/">Guides</a></nav>
+  </div></header>
+  <main class="wrap">
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Net 30 is not auto-captured</nav>
+    <p class="eyebrow">Shopify B2B · payment terms</p>
+    <h1>Shopify does not capture a Net 30 balance when the term expires</h1>
+    <p class="answer-first"><strong>Direct answer.</strong> The Shopify Help Center page <a href="https://help.shopify.com/en/manual/b2b/checkout-and-orders/payment-terms">Setting up payment terms in B2B</a> states that payments are not automatically captured when the payment terms expire, and that if a B2B customer saves a credit card for an order, you must manually capture the payment by charging that card in the Shopify admin. Reminder emails are a separate feature: you can schedule up to five payment reminders, and Shopify Flow can send a reminder to the company's main contact, but neither of those actions charges the card.</p>
+    <p class="updated">Last updated: 2026-11-30 (Asia/Tokyo). Shopify Help Center pages cited below were fetched the same day.</p>
+
+    <h2>What “Net 30” does, and what it does not</h2>
+    <p>On the same Help page, a net period (net 7, 15, 30, 45, 60, or 90) starts the day the order is placed. During that window, B2B customers can log in to customer accounts, open the order, and click Pay now. After the terms expire, they can still pay, and the order displays as Overdue in customer accounts. That overdue flag is not a capture. If you are waiting for Shopify to charge a saved card on day 30, the Help Center says that does not happen by itself.</p>
+
+    <h2>Native payment reminders</h2>
+    <p>The Help Center page <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/payments/deferred-payments">Managing orders with deferred payments</a> describes a payment reminders feature for orders that have payment terms. You can create up to five payment reminders. Each reminder can be set to the payment due date, or to a number of days after the due date, up to 30 days after the due date. The path in admin is Settings &gt; Notifications, then Manage payment reminders in the Orders section.</p>
+    <p>The same page notes that payment reminders are not sent for orders with purchase options such as subscriptions, pre-orders, or try-before-you-buy. A reminder is an email, not a capture.</p>
+
+    <h2>Shopify Flow reminders, and where they stop</h2>
+    <p>Shopify Flow has a <a href="https://help.shopify.com/en/manual/shopify-flow/reference/actions/send-payment-reminder">Send payment reminder</a> action. It sends a payment reminder to the main contact for a B2B company, based on a payment schedule, and it requires a plan that includes Shopify B2B. The documented trigger is “Payment schedule is due.” Flow's Help page lists three limits that matter in practice:</p>
+    <ul>
+      <li>Admin payment reminders and Flow reminders can both fire. Check that you are not sending duplicates.</li>
+      <li>You cannot send a payment reminder before the order is created, and for terms such as Net 30 or Due on fulfillment the due event only occurs after the order is created or fulfilled.</li>
+      <li>The recipient is the company's main contact. To change who gets the email, you change the main contact. The action does not let you pick a different AP inbox per reminder.</li>
+    </ul>
+    <p>Flow templates exist for a reminder on the due date and a reminder after the due date. Neither template is described as charging a saved card, approving an order, or posting an accounts-payable invoice in the buyer's system.</p>
+
+    <h2>How you collect the balance</h2>
+    <p>The deferred-payments Help page lists the usual collection paths for a payment-pending order: send an invoice (Collect payment &gt; Send invoice), mark the order as paid if you already received the money outside Shopify, or pay by credit card in admin when Shopify Payments is available and you have the card details. If the customer already saved a card on the order, the B2B payment-terms page still tells you to capture that charge yourself in the admin when the terms expire.</p>
+    <p>A percentage deposit on payment terms is a different control, and the same B2B payment-terms page says deposit requirements are available only on the Shopify Plus plan. A deposit collected up front does not change the rule that the remaining balance is not auto-captured when the net period ends.</p>
+
+    <h2>What this page is not</h2>
+    <ul>
+      <li>Not legal or accounting advice, and not a collections policy.</li>
+      <li>Not a walkthrough of a named dunning or AP-automation app, other than a related link to require a purchase order number at checkout.</li>
+      <li>Not a claim about which Shopify plan includes B2B in your market; confirm that in your admin.</li>
+    </ul>
+
+    <h2>Related pages</h2>
+    <ul>
+      <li><a href="/guides/shopify-net-30-payment-terms/">Shopify B2B payment terms: Net 30 and the other types</a></li>
+      <li><a href="/guides/net-30-vs-net-60/">Net 30 vs net 60 on Shopify B2B</a></li>
+      <li><a href="/guides/shopify-eom-net-14-payment-terms/">Shopify has no EOM or Net 14 payment term</a></li>
+      <li><a href="/guides/how-to-require-po-number-shopify-b2b/">How to require a PO number on Shopify B2B</a></li>
+      <li><a href="https://help.shopify.com/en/manual/b2b/checkout-and-orders/payment-terms">Shopify Help: Setting up payment terms in B2B</a></li>
+      <li><a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/payments/deferred-payments">Shopify Help: Managing orders with deferred payments</a></li>
+      <li><a href="https://help.shopify.com/en/manual/shopify-flow/reference/actions/send-payment-reminder">Shopify Help: Send payment reminder (Flow)</a></li>
+      <li><a href="/guides/">All guides</a></li>
+    </ul>
+    <p class="note">Not legal advice. The sentences about auto-capture, reminder limits, Flow recipients, and Plus-only deposits are from the Shopify Help Center pages linked above, as fetched on 30 November 2026 (Asia/Tokyo). Confirm the live Help text in your admin before you change a collections workflow.</p>
+  </main>
+  <footer class="site"><div class="wrap"><ul><li><a href="/review/">Shopify apps hub</a></li><li><a href="/tools/">Tools</a></li><li><a href="/">Home</a></li></ul></div></footer>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "10aeccbd602743299692f41113bc3b55"}'></script>
+</body>
+</html>
