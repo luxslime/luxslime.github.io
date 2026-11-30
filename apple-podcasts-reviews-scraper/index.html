@@ -6,6 +6,7 @@
   <title>Apple Podcasts Reviews Scraper — iTunes ratings and listener review text</title>
   <meta name="description" content="Scrape Apple Podcasts / iTunes Customer Reviews. Paste a show URL or ID. Open Input → Start: 1 show × 1 page, report OFF ≈ ≤$0.15; cap $0.50. From $3.00 / 1,000 rows.">
   <link rel="canonical" href="https://apify.momiji-space.com/apple-podcasts-reviews-scraper/">
+  <link rel="preload" href="/assets/fonts/fraunces-latin-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/challenge-guide.css">
   <link rel="stylesheet" href="/assets/css/actor-landing.css">
 </head>
@@ -94,7 +95,7 @@
   "delivery": "dataset",
   "dryRun": false
 }</code></pre>
-    <p><img class="sample" src="/assets/apple-podcast-reviews-input.json.svg" width="720" height="252" alt="Apple Podcasts Reviews Scraper Input JSON: one podcastId, country us, maxPagesPerPair 1, generateReport off"></p>
+    <p><img class="sample" src="/assets/apple-podcast-reviews-input.json.svg" width="720" height="252" alt="Apple Podcasts Reviews Scraper Input JSON: one podcastId, country us, maxPagesPerPair 1, generateReport off" loading="lazy"></p>
     <p>Published raw fields: <code>podcastId</code>, <code>country</code>, <code>page</code>, <code>reviewerName</code>, <code>rating</code>, <code>title</code>, <code>content</code>, <code>version</code>, <code>voteCount</code>, <code>updated</code>, and <code>reviewId</code>, plus <code>actorName</code>, <code>rowType</code>, <code>sourceUrl</code>, <code>fetchedAt</code>, and <code>billingEventName</code>. README sample (placeholder review data):</p>
 <pre><code>{
   "actorName": "apple-podcast-reviews-monitor",
@@ -372,6 +373,6 @@
       </ul>
     </div>
   </footer>
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "10aeccbd602743299692f41113bc3b55"}'></script>
+<script type='module' fetchpriority="low" src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "10aeccbd602743299692f41113bc3b55"}'></script>
 </body>
 </html>
