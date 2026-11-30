@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to block PO Box addresses at Shopify checkout</title>
-  <meta name="description" content="Block shipping PO boxes at Shopify checkout with native address format validation or AddressFence free shipping rules. Billing needs a paid plan. Simulator before publish.">
+  <meta name="description" content="Native Shopify address format validation can block a PO box on the shipping address only, not billing. AddressFence can block shipping PO boxes on the free plan; billing rules are paid. Simulator before publish.">
   <meta name="robots" content="index,follow">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <meta property="og:type" content="article">
   <meta property="og:title" content="How to block PO Box addresses at Shopify checkout">
-  <meta property="og:description" content="Block shipping PO boxes at Shopify checkout with native address format validation or AddressFence free shipping rules. Billing needs a paid plan. Simulator before publish.">
+  <meta property="og:description" content="Native Shopify address format validation can block a PO box on the shipping address only, not billing. AddressFence can block shipping PO boxes on the free plan; billing rules are paid. Simulator before publish.">
   <meta property="og:url" content="https://apify.momiji-space.com/guides/how-to-block-po-box-shopify-checkout/">
   <meta property="og:image" content="https://cdn.shopify.com/app-store/listing_images/27f7c111c94acf4b22bfef9207351043/promotional_image/CLDLhsPS7ZQDEAE=.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to block PO Box addresses at Shopify checkout">
-  <meta name="twitter:description" content="Block shipping PO boxes at Shopify checkout with native address format validation or AddressFence free shipping rules. Billing needs a paid plan. Simulator before publish.">
+  <meta name="twitter:description" content="Native Shopify address format validation can block a PO box on the shipping address only, not billing. AddressFence can block shipping PO boxes on the free plan; billing rules are paid. Simulator before publish.">
   <meta name="twitter:image" content="https://cdn.shopify.com/app-store/listing_images/27f7c111c94acf4b22bfef9207351043/promotional_image/CLDLhsPS7ZQDEAE=.png">
   <link rel="canonical" href="https://apify.momiji-space.com/guides/how-to-block-po-box-shopify-checkout/">
   <link rel="stylesheet" href="/assets/css/challenge-guide.css">
@@ -62,9 +62,9 @@
     <p class="eyebrow">AddressFence · PO box · checkout validation</p>
     <h1>How to block a PO Box at Shopify checkout</h1>
     <div class="answer-block">
-      <p class="answer-first"><strong>Direct answer.</strong> To stop customers finishing Shopify checkout with a PO box as the <strong>shipping</strong> address, turn on address validation that checks address line 1 and line 2. Shopify’s built-in Checkout Blocks <strong>address format validation</strong> (Help Center; available to all merchants since the 17 June 2026 changelog) can block the PO box address type on shipping only — billing fields are not validated. <strong>AddressFence</strong> (App Store: address-guard) on the free plan blocks PO boxes and parcel lockers on the shipping address at checkout, plus a small set of ZIP rules; street-number checks and billing-address rules are paid upgrades. Test any address in the simulator before publishing, with one-click rollback. Free plan; Pro $9.99/mo; Plus $19.99/mo.</p>
+      <p class="answer-first"><strong>Direct answer.</strong> Shopify’s built-in Checkout Blocks <strong>address format validation</strong> can block a PO box on the <strong>shipping</strong> address only — billing address fields aren’t validated (<a href="https://help.shopify.com/en/manual/checkout-settings/checkout-blocks/customizations/address-format-validation">Shopify Help Center</a>; the same limit is stated in that page’s Limitations section: “At this time, only shipping addresses are validated. Billing address fields aren’t supported and can’t be targeted by rules.” The <a href="https://changelog.shopify.com/posts/checkout-blocks-block-non-compliant-shipping-addresses-at-checkout">17 June 2026 changelog</a> made those shipping-address rules available to all merchants). To stop a shipping PO box with an app, or to add billing-address rules, use <strong>AddressFence</strong> (App Store: address-guard): the free plan blocks PO boxes and parcel lockers on the shipping address at checkout, plus a small set of ZIP rules; street-number checks and billing-address rules are paid upgrades. Test any address in the simulator before publishing, with one-click rollback. Free plan; Pro $9.99/mo; Plus $19.99/mo.</p>
       <p class="cta-row"><a class="cta" href="https://apps.shopify.com/address-guard?utm_source=momiji-guides&amp;utm_medium=guide&amp;utm_campaign=how-to-block-po-box-shopify-checkout">Install AddressFence on the Shopify App Store</a></p>
-      <p class="updated">Last updated: 2026-10-30 (Asia/Tokyo). Merchant-question evidence and App Store listing facts checked the same day.</p>
+      <p class="updated">Last updated: 2026-11-24 (Asia/Tokyo). Native shipping-only limit re-checked against Shopify Help and the 17 June 2026 changelog the same day. Listing facts last checked 2026-10-30.</p>
     </div>
 
     <h2>Why merchants ask this</h2>
@@ -77,6 +77,8 @@
       <li>Enable Block specific address types → PO box. Add both address lines.</li>
       <li>Save as Active. Test P.O. Box, PO BOX, and Post Office Box on line 1 and line 2.</li>
     </ol>
+    <h3>If you used the old Checkout Blocks Address Blocker</h3>
+    <p>Shopify deprecated the Checkout Blocks <strong>Address Blocker</strong> and set its sunset for <strong>August 31, 2026</strong>. The <a href="https://changelog.shopify.com/posts/checkout-blocks-block-non-compliant-shipping-addresses-at-checkout">17 June 2026 changelog</a> says compatible settings are moved to address format validation automatically. After that date, open Settings → Checkout → Checkout rules and confirm that a PO box rule is listed and <strong>Active</strong>. Then run the spelling tests above again (<a href="/guides/po-box-spelling-variants-test-checkout-rule/">PO Box spelling variants to test</a>). The new rule checks shipping addresses only, so a billing-address PO box rule needs an app.</p>
 
     <h2>Option B — AddressFence free shipping rules</h2>
     <p>Install AddressFence from the App Store. On the free plan, turn on PO box and parcel locker rules for the shipping address; a small set of ZIP/postal rules is included. Publish only after the in-app simulator accepts real street samples and rejects the PO variants you care about. One-click rollback undoes a bad publish.</p>

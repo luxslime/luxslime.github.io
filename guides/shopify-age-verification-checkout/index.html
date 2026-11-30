@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopify age verification: storefront popup vs checkout</title>
+  <meta name="description" content="A storefront age popup is not a checkout age check. Checkout UI extensions for the information, shipping, and payment steps are Shopify Plus only. A Cart and Checkout Validation Function can enforce a rule server-side. Not legal advice.">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Shopify age verification: storefront popup vs checkout">
+  <meta property="og:description" content="A storefront age popup is not a checkout age check. Checkout UI extensions for the information, shipping, and payment steps are Shopify Plus only. A Cart and Checkout Validation Function can enforce a rule server-side. Not legal advice.">
+  <meta property="og:url" content="https://apify.momiji-space.com/guides/shopify-age-verification-checkout/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shopify age verification: storefront popup vs checkout">
+  <meta name="twitter:description" content="A storefront age popup is not a checkout age check. Checkout UI extensions for the information, shipping, and payment steps are Shopify Plus only. A Cart and Checkout Validation Function can enforce a rule server-side. Not legal advice.">
+  <link rel="canonical" href="https://apify.momiji-space.com/guides/shopify-age-verification-checkout/">
+  <link rel="stylesheet" href="/assets/css/challenge-guide.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://apify.momiji-space.com/"},
+    {"@type":"ListItem","position":2,"name":"Guides","item":"https://apify.momiji-space.com/guides/"},
+    {"@type":"ListItem","position":3,"name":"Age verification at checkout","item":"https://apify.momiji-space.com/guides/shopify-age-verification-checkout/"}
+  ]}
+  </script>
+</head>
+<body>
+  <header class="site"><div class="wrap bar"><a class="logo" href="/">momiji-space</a>
+    <nav><a href="/review/">Shopify apps</a><a href="/guides/">Guides</a></nav>
+  </div></header>
+  <main class="wrap">
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Age verification at checkout</nav>
+    <p class="eyebrow">Shopify checkout · age verification</p>
+    <h1>A storefront age popup is not the same as a checkout age check</h1>
+    <p class="answer-first"><strong>Direct answer.</strong> A storefront age popup (a theme feature or a theme app embed) asks visitors to confirm their age on the online store. It is not a Checkout UI extension and it is not a Cart and Checkout Validation Function, so it does not run inside Shopify checkout. To add an age check on the information, shipping, or payment steps, Shopify documents <a href="https://shopify.dev/docs/api/checkout-extensions">Checkout UI extensions</a>, which are available only to stores on a Shopify Plus plan. To enforce a rule server-side across checkout surfaces, including express wallets, Shopify points to a <a href="https://shopify.dev/docs/api/functions/2026-04/cart-and-checkout-validation">Cart and Checkout Validation Function</a>. This page is not legal advice and does not say which method a product or market requires.</p>
+    <p class="updated">Last updated: 2026-11-24 (Asia/Tokyo). Shopify developer documentation and changelogs checked the same day.</p>
+
+    <h2>Popup, checkout UI, and Validation Function</h2>
+    <p>These three surfaces are not interchangeable. The table is the difference Shopify's docs support, not a ranking of apps.</p>
+    <table>
+      <thead><tr><th scope="col">Method</th><th scope="col">Where it runs</th><th scope="col">Plan note from Shopify</th></tr></thead>
+      <tbody>
+        <tr><td>Storefront age popup</td><td>Online store theme or app embed, before or beside the catalog</td><td>Not a checkout extension. Shopify's checkout-extension docs do not cover theme popups.</td></tr>
+        <tr><td>Checkout UI extension</td><td>Shopify checkout steps (for example information, shipping, or payment)</td><td>Extensions on those three steps are Shopify Plus only, per <a href="https://shopify.dev/docs/api/checkout-extensions">About checkout app extensions</a> and <a href="https://shopify.dev/docs/api/checkout-ui-extensions/latest">Checkout UI extensions</a>.</td></tr>
+        <tr><td>Cart and Checkout Validation Function</td><td>Server-side checkout validation, including express checkouts such as Shop Pay, PayPal, Google Pay, and Apple Pay</td><td>Shopify documents this API as the way to validate a cart and checkout server-side. The Function API lists “verify the age or ID of a customer when they proceed through checkout” as a use case.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Checkout UI extensions on Shopify Plus</h2>
+    <p>Checkout UI extensions let an app add UI at defined checkout targets. Shopify states that extensions for the information, shipping, and payment steps are available only on Shopify Plus. Thank-you and order-status extensions are a different surface and, per the same docs, are available to all plans except Shopify Starter; they run after the purchase, so they cannot stop checkout.</p>
+    <p>Blocking is not automatic. A 26 January 2026 <a href="https://shopify.dev/changelog/posts/checkout-ui-extensions-now-default-to-non-blocking-behavior">changelog</a> says Checkout UI extensions that support blocking now default to non-blocking behavior. The merchant has to turn on <strong>Allow app to block checkout</strong> in the checkout and accounts editor. The same post recommends Cart and Checkout Validation Functions for custom checkout validation, because they are more secure, performant, and guaranteed to run across supported checkouts.</p>
+    <p>From API version 2026-07, the <code>useBuyerJourneyIntercept</code> hook and the <code>block_progress</code> capability are deprecated. Existing extensions keep working on current and prior API versions. Shopify's 2 July 2026 <a href="https://shopify.dev/changelog/posts/deprecating-the-usebuyerjourneyintercept-api-on-checkout-ui-extensions">deprecation changelog</a> tells developers who used that hook to enforce business rules to migrate to a Cart and Checkout Validation Function, which runs server-side across checkout surfaces, including express wallets and agentic checkout.</p>
+
+    <h2>Cart and Checkout Validation Function</h2>
+    <p>The <a href="https://shopify.dev/docs/api/functions/2026-04/cart-and-checkout-validation">Cart and Checkout Validation Function API</a> is the server-side way to add checks before checkout can proceed. Shopify lists this use case: “Verify the age or ID of a customer when they proceed through checkout.” The docs also give an example of a validation that, at checkout, confirms a customer's age meets the legal requirement to purchase a product in their cart. A function can show a message and target a checkout field, or the cart as a whole. Shopify says you can activate a maximum of 25 validation functions on each store.</p>
+    <p>A Validation Function is not, by itself, a government ID check. It enforces a rule you (or an app) define. An identity-document or database check, where a market requires one, is a separate service. Shopify also notes that if a function run fails, checkout continues without the validation by default unless <code>blockOnFailure</code> is set when the validation is created.</p>
+
+    <h2>Age confirmation is not the same as ID verification</h2>
+    <p>An “I'm 18 or older” button, checkbox, or typed date of birth is a self-declaration: the buyer states an age. A document scan or a database check is a different job. Shopify's Function docs mention both “age or ID,” but they do not make a theme popup, a checkout checkbox, or a Function into an identity document check. Which of those a store needs depends on the products and the law in the markets you sell to. This page does not give that legal answer.</p>
+
+    <h2>What this page is not</h2>
+    <ul>
+      <li>Not legal advice, and not a list of age laws by country or product.</li>
+      <li>Not an App Store ranking, and not a walkthrough for a named age-verification app.</li>
+      <li>Not a claim that a storefront popup can, or cannot, be bypassed on every theme or sales channel.</li>
+    </ul>
+
+    <h2>Related pages</h2>
+    <ul>
+      <li><a href="/guides/shopify-address-validation-checkout/">Does Shopify have address validation at checkout?</a></li>
+      <li><a href="/guides/require-po-number-shopify-without-code/">Require a PO number without writing a Function</a></li>
+      <li><a href="/guides/how-to-require-po-number-shopify-b2b/">How to require a PO number on Shopify B2B</a></li>
+      <li><a href="https://shopify.dev/docs/api/checkout-extensions">Shopify: About checkout app extensions</a></li>
+      <li><a href="https://shopify.dev/docs/api/functions/2026-04/cart-and-checkout-validation">Shopify: Cart and Checkout Validation Function API (2026-04)</a></li>
+      <li><a href="/guides/">All guides</a></li>
+    </ul>
+    <p class="note">Not legal advice. Plan limits, blocking behavior, and Function use cases come from shopify.dev pages and changelogs as read on 24 November 2026 (Asia/Tokyo). Confirm the live docs in your partner or admin context before you ship a checkout rule.</p>
+  </main>
+  <footer class="site"><div class="wrap"><ul><li><a href="/review/">Shopify apps hub</a></li><li><a href="/tools/">Tools</a></li><li><a href="/">Home</a></li></ul></div></footer>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "10aeccbd602743299692f41113bc3b55"}'></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Require a Shopify PO number without writing a Function</title>
+  <meta name="description" content="Since API version 2026-04, a Cart and Checkout Validation Function can validate cart.poNumber. You can write that Function yourself, or use a no-code app such as B2B PO Guard — Require PO. Not legal advice.">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Require a Shopify PO number without writing a Function">
+  <meta property="og:description" content="Since API version 2026-04, a Cart and Checkout Validation Function can validate cart.poNumber. You can write that Function yourself, or use a no-code app such as B2B PO Guard — Require PO. Not legal advice.">
+  <meta property="og:url" content="https://apify.momiji-space.com/guides/require-po-number-shopify-without-code/">
+  <meta property="og:image" content="https://cdn.shopify.com/app-store/listing_images/0d5bee841b158614f7a791277c9b589e/icon/CMiBo7bN5JQDEAE=.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Require a Shopify PO number without writing a Function">
+  <meta name="twitter:description" content="Since API version 2026-04, a Cart and Checkout Validation Function can validate cart.poNumber. You can write that Function yourself, or use a no-code app such as B2B PO Guard — Require PO. Not legal advice.">
+  <meta name="twitter:image" content="https://cdn.shopify.com/app-store/listing_images/0d5bee841b158614f7a791277c9b589e/icon/CMiBo7bN5JQDEAE=.png">
+  <link rel="canonical" href="https://apify.momiji-space.com/guides/require-po-number-shopify-without-code/">
+  <link rel="stylesheet" href="/assets/css/challenge-guide.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://apify.momiji-space.com/"},
+    {"@type":"ListItem","position":2,"name":"Guides","item":"https://apify.momiji-space.com/guides/"},
+    {"@type":"ListItem","position":3,"name":"Require a PO number without code","item":"https://apify.momiji-space.com/guides/require-po-number-shopify-without-code/"}
+  ]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"B2B PO Guard — Require PO","description":"Require and validate PO numbers on Shopify B2B checkout. Native payment terms stay in Shopify.","url":"https://apps.shopify.com/b2b-terms-guard?utm_source=momiji-guides&utm_medium=guide&utm_campaign=require-po-number-shopify-without-code","applicationCategory":"BusinessApplication","operatingSystem":"Shopify","image":"https://cdn.shopify.com/app-store/listing_images/0d5bee841b158614f7a791277c9b589e/icon/CMiBo7bN5JQDEAE=.png"}
+  </script>
+</head>
+<body>
+  <header class="site"><div class="wrap bar"><a class="logo" href="/">momiji-space</a>
+    <nav><a href="/review/">Shopify apps</a><a href="https://apps.shopify.com/b2b-terms-guard?utm_source=momiji-guides&amp;utm_medium=guide&amp;utm_campaign=require-po-number-shopify-without-code">Install</a></nav>
+  </div></header>
+  <main class="wrap">
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Require a PO number without code</nav>
+    <p class="eyebrow">B2B PO Guard — Require PO · Validation Function</p>
+    <h1>You can require a B2B PO number with a Validation Function, or with a no-code app</h1>
+    <p class="answer-first"><strong>Direct answer.</strong> As of API version 2026-04 (Shopify changelog, 1 April 2026), a Cart and Checkout Validation Function can read <code>cart.poNumber</code> and return a field-level error on <code>$.cart.poNumber</code>. That is a custom Function you write and deploy. If you do not want to write one, a no-code app can apply a checkout rule for you. <strong>B2B PO Guard — Require PO</strong> (<a href="https://apps.shopify.com/b2b-terms-guard?utm_source=momiji-guides&amp;utm_medium=guide&amp;utm_campaign=require-po-number-shopify-without-code">Shopify App Store</a>, handle <code>b2b-terms-guard</code>) requires and validates PO numbers on Shopify B2B checkout. Shopify’s native B2B PO field stays optional unless a Function or an app requires it. This page is not legal or accounting advice.</p>
+    <p class="updated">Last updated: 2026-11-24 (Asia/Tokyo). shopify.dev changelog and Function API checked the same day.</p>
+
+    <h2>What changed in API version 2026-04</h2>
+    <p>The 1 April 2026 changelog, <a href="https://shopify.dev/changelog/posts/cart-and-checkout-validation-adds-billing-address-and-po-number-error-targets">Cart and checkout validation adds billing address and PO number error targets</a>, says that as of API version 2026-04 you can validate billing addresses and purchase order numbers in Cart and Checkout Validation Functions. The input graph adds <code>poNumber</code>, and the supported checkout field target for a PO error is <code>$.cart.poNumber</code>. The same change is in the <a href="https://shopify.dev/docs/api/functions/2026-04/cart-and-checkout-validation">2026-04 Function API</a>, which lists “Validate purchase order numbers for B2B customers” as a use case. Existing functions keep running; these targets are optional.</p>
+    <p>The PO number on the cart is the buyer’s purchase-order reference, often used on B2B checkouts. It is not Shopify’s retail “purchase order” document for replenishing inventory. That distinction is on <a href="/guides/shopify-purchase-orders/">Shopify purchase orders vs the B2B checkout PO number</a>.</p>
+
+    <h2>Write a Function, or use a no-code app</h2>
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Custom Validation Function</th><th scope="col">No-code app (for example B2B PO Guard — Require PO)</th></tr></thead>
+      <tbody>
+        <tr><td>What you do</td><td>Create a custom app, generate a Cart and Checkout Validation extension, query <code>poNumber</code>, and return a <code>validationAdd</code> operation when the value is missing or invalid, targeting <code>$.cart.poNumber</code>.</td><td>Install the app, create a PO rule, preview it against a sample number, then publish.</td></tr>
+        <tr><td>Who maintains it</td><td>Your developers. You also stay inside Shopify’s limit of 25 active validation functions per store.</td><td>The app. Merchant steps are on <a href="/guides/how-to-require-po-number-shopify-b2b/">How to require a PO number on Shopify B2B</a>.</td></tr>
+        <tr><td>What it can check</td><td>Whatever you write: empty value, format, prefix, or other logic you add to the Function.</td><td>The listing describes format, prefix, regex, length, and uniqueness checks, with live preview before publish.</td></tr>
+        <tr><td>Where it runs</td><td>Server-side, on checkout surfaces the Function API supports, including express checkouts listed in that API.</td><td>On B2B company checkout, as described on the how-to page. D2C and no-company checkouts stay untouched.</td></tr>
+      </tbody>
+    </table>
+    <p>There is no Shopify admin toggle that, on its own, makes the B2B PO field required. Native <a href="https://help.shopify.com/en/manual/b2b/checkout-and-orders/payment-terms">B2B payment terms</a> set when payment is due; they do not validate the PO number. See <a href="/guides/b2b-po-number-required/">B2B checkout can skip a PO unless a rule requires it</a>.</p>
+
+    <h2>If you do write the Function</h2>
+    <p>Follow the live <a href="https://shopify.dev/docs/api/functions/2026-04/cart-and-checkout-validation">Cart and Checkout Validation Function API</a>. In outline:</p>
+    <ol>
+      <li>Create a custom app and add a cart-and-checkout-validation Function extension, targeting API version 2026-04 or later.</li>
+      <li>Include <code>poNumber</code> in the Function input query. Shopify’s changelog says that field is available on Function input graphs and returns null outside Cart and Checkout Validation.</li>
+      <li>When the value is missing or invalid, return a validation error whose target is <code>$.cart.poNumber</code>, with a short message the buyer can act on.</li>
+      <li>Activate the validation in the Shopify admin. Shopify allows a maximum of 25 validation functions on each store. If a run fails, checkout continues without the validation by default unless you set <code>blockOnFailure</code> when you create the validation.</li>
+    </ol>
+    <p>This outline is not a substitute for the developer tutorial. Menu labels can move between admin releases.</p>
+
+    <h2>If you want a no-code rule instead</h2>
+    <p><strong>B2B PO Guard — Require PO</strong> requires a PO number on B2B company checkout and can check format, prefix, regex, length, and duplicates. Each rule can be previewed live against a sample number before you publish. Native payment terms stay where they are. Step-by-step install and publish instructions are on the <a href="/guides/how-to-require-po-number-shopify-b2b/">require a PO number</a> how-to. The App Store handle is <code>b2b-terms-guard</code> — not the separate listing titled only “B2B PO Guard.”</p>
+    <p><a class="cta" href="https://apps.shopify.com/b2b-terms-guard?utm_source=momiji-guides&amp;utm_medium=guide&amp;utm_campaign=require-po-number-shopify-without-code">Open B2B PO Guard — Require PO on the Shopify App Store</a></p>
+    <p><strong>Free check first:</strong> the <a href="/tools/po-number-format-tester/">PO number format tester</a> runs in your browser and sends nothing.</p>
+
+    <h2>What this page is not</h2>
+    <ul>
+      <li>Not a complete Function tutorial, and not sample source code.</li>
+      <li>Not a Net Terms or deposit setup guide. Payment terms stay in Shopify. See <a href="/guides/b2b-alongside-native-net-terms/">alongside native Net Terms</a>.</li>
+      <li>Not a listing of plan prices. Those, when you need them, are on the live App Store listing and the how-to page above.</li>
+    </ul>
+
+    <h2>Related pages</h2>
+    <ul>
+      <li><a href="/guides/how-to-require-po-number-shopify-b2b/">How to require a PO number on Shopify B2B</a></li>
+      <li><a href="/guides/b2b-po-number-required/">B2B checkout can skip a PO unless a rule requires it</a></li>
+      <li><a href="/guides/b2b-po-format-prefix-regex-length/">Validate B2B PO format, prefix, regex, and length</a></li>
+      <li><a href="/guides/b2b-po-rule-live-preview/">Preview a PO rule live before publish</a></li>
+      <li><a href="/guides/b2b-po-guard-vs-po-validator/">B2B PO Guard — Require PO vs PO Validator</a></li>
+      <li><a href="/guides/shopify-age-verification-checkout/">Age verification: popup vs checkout</a></li>
+      <li><a href="https://shopify.dev/changelog/posts/cart-and-checkout-validation-adds-billing-address-and-po-number-error-targets">Shopify changelog: billing address and PO number error targets</a></li>
+    </ul>
+    <p class="note">Not legal or accounting advice. Function and changelog facts are from shopify.dev as read on 24 November 2026 (Asia/Tokyo). Confirm the live API version in your app before you ship a rule.</p>
+  </main>
+  <footer class="site"><div class="wrap"><ul><li><a href="/review/">Shopify apps hub</a></li><li><a href="/tools/">Tools</a></li><li><a href="/">Home</a></li></ul></div></footer>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "10aeccbd602743299692f41113bc3b55"}'></script>
+</body>
+</html>
