@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tech Events &amp; CFP Calendar Scraper — developer conferences, meetups, and CFP deadlines</title>
-  <meta name="description" content="Search topics to aggregate public developer conferences, local meetups, and Call for Papers deadlines into a dated event calendar. Not exhibitor booth pages and not Google News headlines.">
+  <meta name="description" content="Returns tech events and CFP deadlines by topic as one dated row per conference: name, URL, dates, city and country, online flag, CFP link and deadline, topic tags, and source. Not exhibitor booth pages and not Google News headlines.">
+  <meta property="og:description" content="Returns tech events and CFP deadlines by topic as one dated row per conference: name, URL, dates, city and country, online flag, CFP link and deadline, topic tags, and source. Not exhibitor booth pages and not Google News headlines.">
+  <meta name="twitter:description" content="Returns tech events and CFP deadlines by topic as one dated row per conference: name, URL, dates, city and country, online flag, CFP link and deadline, topic tags, and source. Not exhibitor booth pages and not Google News headlines.">
   <link rel="canonical" href="https://apify.momiji-space.com/tech-events-cfp-calendar/">
   <link rel="stylesheet" href="/assets/css/challenge-guide.css">
   <link rel="stylesheet" href="/assets/css/actor-landing.css">
@@ -23,7 +25,7 @@
     <nav><a href="/">Home</a> / Tech Events &amp; CFP Calendar Scraper</nav>
     <p class="eyebrow">Tech events · CFP</p>
     <h1>Aggregate developer conferences, meetups, and CFP deadlines into a dated event calendar</h1>
-    <p class="lede">Search technical topics and return a chronological calendar of public developer conferences, local meetups, and Call for Papers (CFP) listings: event title and link, dates, city/country plus an online flag, CFP URL and deadline, topic tags, and source attribution. This is the events-calendar Actor, not exhibitor booth extraction and not Google News headline discovery.</p>
+    <p class="lede">Returns tech events and CFP deadlines by topic as one dated row per conference: name, URL, start and end dates, city and country, an online flag, CFP link and deadline, topic tags, and source. This is the events-calendar Actor, not exhibitor booth extraction and not Google News headline discovery.</p>
     <p><a href="https://apify.com/taroyamada/tech-events-intelligence">Open Tech Events &amp; CFP Calendar Scraper on Apify</a></p>
 
     <h2>Developer conferences and CFP deadlines, not exhibitor pages or news headlines</h2>
@@ -148,6 +150,7 @@
   "dryRun": false
 }</code></pre>
     <p><a href="https://apify.com/taroyamada/tech-events-intelligence">Run Tech Events &amp; CFP Calendar Scraper on Apify</a></p>
+    <p>The prefilled <code>javascript</code> topic, dataset delivery, and the public input schema with no result cap are walked through on <a href="/guides/tech-events-first-paid-run/">First paid run for Tech Events &amp; CFP Calendar Scraper</a>.</p>
 
     <h2>Which README input examples are not live schema fields?</h2>
     <p>README examples labeled Single platform, Multi-platform monitor, and Specific conference URLs send <code>sources</code> (for example <code>papercall.io</code>, <code>sessionize.com</code>), <code>deadlineWithinDays</code>, <code>urls</code>, and <code>emitDeadlineAlerts</code>. Those names are not in the live input schema. <code>additionalProperties</code> is false, so do not send them. The schema-valid README Input Example is <code>topics</code> plus <code>year</code>. The published Store example run input is <code>topics</code>, <code>year</code>, <code>delivery</code>, and <code>dryRun</code>.</p>
@@ -190,6 +193,7 @@
 
     <h2>Related pages</h2>
     <ul>
+      <li><a href="/guides/tech-events-first-paid-run/">First paid run for Tech Events &amp; CFP Calendar Scraper</a> — prefilled javascript topic and dataset delivery; the public input schema has no result cap</li>
       <li><a href="/google-news-scraper/">Google News Scraper</a> — Google News RSS headlines, not conference CFP calendars</li>
       <li><a href="/packs/content-intelligence/">Content Intelligence pack</a> — RSS, Google News, article, and website extractors</li>
       <li><a href="/rss-atom-feed-extractor/">RSS &amp; Atom Feed Extractor</a> — known-publisher feed XML</li>
